@@ -1,5 +1,5 @@
 HELP.md
-target/
+Backend/target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
@@ -18,7 +18,7 @@ target/
 *.iws
 *.iml
 *.ipr
-.env
+Backend/.env
 
 ### NetBeans ###
 /nbproject/private/
