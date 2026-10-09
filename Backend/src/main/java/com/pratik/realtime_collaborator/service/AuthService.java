@@ -19,7 +19,6 @@ public class AuthService {
     public User saveUser(CreateUser userDto){
         User user = new User();
         user = userMapper.mapUserWithUserDto(userDto, user);
-
         return  userRepository.save(user);
     }
 

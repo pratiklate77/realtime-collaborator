@@ -9,6 +9,7 @@ import java.time.Instant;
 public class CollaborativeDocument {
     @Id
     private String id;
+    private String ownerId;
     private String title;
 
     private String currentContent;
@@ -36,6 +37,14 @@ public class CollaborativeDocument {
 
     public void setId(String id) {
         this.id = id;
+    }
+
+    public String getOwnerId() {
+        return ownerId;
+    }
+
+    public void setOwnerId(String ownerId) {
+        this.ownerId = ownerId;
     }
 
     public String getTitle() {
@@ -84,6 +93,7 @@ public class CollaborativeDocument {
         return "CollaborativeDocument{" +
                 "createdAt=" + createdAt +
                 ", id='" + id + '\'' +
+                ", ownerId='" + ownerId + '\'' +
                 ", title='" + title + '\'' +
                 ", currentContent='" + currentContent + '\'' +
                 ", currentVersion=" + currentVersion +

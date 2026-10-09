@@ -29,6 +29,8 @@ public class User {
     private Instant createdAt;
     private Instant updatedAt;
 
+    private List<CollaborativeDocument> documents;
+
     @PostConstruct
     private void create(){
         setCreatedAt(Instant.now());

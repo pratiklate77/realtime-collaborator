@@ -7,6 +7,8 @@ import com.pratik.realtime_collaborator.model.CollaborativeDocument;
 import com.pratik.realtime_collaborator.service.DocumentService;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 
 @RestController
 public class DocumentController {
@@ -19,7 +21,7 @@ public class DocumentController {
 
     @PostMapping("/api/documents")
     public CollaborativeDocument createDocument(@RequestBody CreateDocumentRequest request){
-        return documentService.createDocument(request.getTitle());
+        return documentService.createDocument(request.getTitle(), request.getOwnerId());
     }
 
     @PatchMapping("/api/documents/{id}/title")
@@ -38,9 +40,16 @@ public class DocumentController {
 
     @GetMapping("/api/document/findById/{id}")
 
-    public CollaborativeDocument findDocumentById(@PathVariable("id") String id){
+    public CollaborativeDocument findDocumentById(@PathVariable("id") String id,
+                                                  @RequestParam("userId") String userId){
 
-        return documentService.findDocumentById(id);
+        return documentService.findDocumentById(id, userId);
+    }
+
+    @GetMapping("/api/documents/user/{userId}")
+    public List<CollaborativeDocument> getDocumentsByUser(@PathVariable("userId") String userId){
+
+        return documentService.getAllDocuments(userId);
     }
 
 
