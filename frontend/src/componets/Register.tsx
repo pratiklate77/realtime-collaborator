@@ -8,9 +8,11 @@ const Register: React.FC = () => {
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [confirmPassword, setConfirmPassword] = useState<string>("");
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setError(null);
 
     if (password !== confirmPassword) {
       alert("Passwords do not match");
@@ -21,9 +23,26 @@ const Register: React.FC = () => {
     console.log("Email:", email);
     console.log("Password:", password);
 
+    try {     
+      const response = await fetch("http://localhost:8080/api/auth/register", {
+        method: "Post",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+
+      if (!response.ok) {
+        setError("Invalid credentials. Please check your email and password.");
+        const message = await response.text();
+        throw new Error(message || `Register failed (${response.status})`);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Network Error ");
+    }
+
     // For now, go back to login
     navigate("/login");
   };
+
 
   return (
     <div>

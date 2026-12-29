@@ -17,13 +17,11 @@ import java.util.concurrent.ConcurrentHashMap;
 public class CollaborationSocketHandler extends TextWebSocketHandler {
 
     private final CollaborationService collaborationService;
-    private final ObjectMapper objectMapper;
+    private final ObjectMapper objectMapper = new ObjectMapper();
     private final Set<WebSocketSession> sessions = ConcurrentHashMap.newKeySet();
 
-    public CollaborationSocketHandler(CollaborationService collaborationService, ObjectMapper objectMapper){
+    public CollaborationSocketHandler(CollaborationService collaborationService){
         this.collaborationService = collaborationService;
-        this.objectMapper = objectMapper;
-
     }
 
     @Override

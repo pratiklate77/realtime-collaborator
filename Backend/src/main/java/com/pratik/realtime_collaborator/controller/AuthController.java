@@ -28,14 +28,9 @@ public class AuthController {
 
     @PostMapping("/api/auth/login")
     public User login(@RequestBody LoginRequest loginRequest){
-        String email=loginRequest.getEmail();
-        String password = loginRequest.getPassword();
+        String email=loginRequest.email();
+        String password=loginRequest.password();
         return authService.login(email, password);
     }
-
-
-
-
-
 
 }

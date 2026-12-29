@@ -1,16 +1,15 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Login from "./componets/Login";
-import Dashboard from "./componets/Dashboard";
-import Navbar from "./componets/Navbar";
 import Register from "./componets/Register";
+import Dashboard from "./componets/Dashboard";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/" element={<Navigate to="/login" replace />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/register" element={<Register />} />
+        <Route path="register" element={<Register />} />
       </Routes>
     </BrowserRouter>
   );
